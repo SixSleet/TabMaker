@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+coverage/
+test-results/
+
+# This repo is public. Recordings live in a separate private repo.
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.aif
+*.aiff
+*.caf
+*.ogg
+*.webm
+site/
