@@ -1,15 +1,19 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { scoreNotes, STANDARD_TUNING, total } from '@tabmaker/core';
+import { decodeWav, encodeWav, scoreNotes, STANDARD_TUNING, total } from '@tabmaker/core';
+import { proposeTimes } from './align.ts';
 import { downloadGuitarSet, loadGuitarSet } from './guitarset.ts';
-import { checkHoldout, type Guitar, HOLDOUT_LOCK, holdoutLabel, loadTakes, lockHoldout, RECORDINGS_DIR } from './recordings.ts';
+import { checkHoldout, type Guitar, HOLDOUT_LOCK, holdoutLabel, loadTakes, lockHoldout, readTab, RECORDINGS_DIR, type Times } from './recordings.ts';
 import { appendResult, describeScore } from './results.ts';
 import { type Item, systemNamed } from './systems.ts';
 
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 const RESULTS = process.env['TABMAKER_RESULTS'] ?? `${REPO}RESULTS.md`;
+/** Copies of takes with a click on every proposed time, for reviewing by ear. Git-ignored. */
+const CHECKS = process.env['TABMAKER_CHECKS'] ?? `${REPO}data/checks`;
 
 const HELP = `Usage: npm run tab -- <command>
 
@@ -17,11 +21,16 @@ const HELP = `Usage: npm run tab -- <command>
   eval --set guitarset|dev|holdout --system NAME --note "what changed"
        [--guitar acoustic|x6]    needed for dev and holdout
        [--milestone M3]          needed for holdout
+  align --guitar NAME --take d01
+                                 propose when each TAB note was played, and write a copy with clicks
+  accept-times --guitar NAME --take d01
+                                 confirm the times after checking them
   lock-holdout --guitar NAME     fingerprint the held-out takes`;
 
 const OPTIONS = {
   set: { type: 'string' },
   guitar: { type: 'string' },
+  take: { type: 'string' },
   system: { type: 'string' },
   note: { type: 'string' },
   milestone: { type: 'string' },
@@ -81,12 +90,50 @@ async function evaluate(values: Values): Promise<void> {
   appendResult(RESULTS, { date: new Date().toISOString().slice(0, 10), commit: commitId(), set: label, system: name, score, note });
 }
 
+const timesPathOf = (guitar: Guitar, take: string) => join(RECORDINGS_DIR, `${guitar}-${take}.times.json`);
+const readTimes = (path: string) => JSON.parse(readFileSync(path, 'utf8')) as Times;
+
+function align(values: Values): void {
+  const guitar = guitarOf(values);
+  const take = need(values, 'take');
+  const path = timesPathOf(guitar, take);
+  if (existsSync(path) && readTimes(path).reviewed) throw new Error(`The times of ${guitar}-${take} are already reviewed; delete ${path} to start over`);
+  const { samples, sampleRate } = decodeWav(readFileSync(join(RECORDINGS_DIR, `${guitar}-${take}.wav`)));
+  const { onsets, problems } = proposeTimes(samples, sampleRate, readTab(RECORDINGS_DIR, guitar, take), STANDARD_TUNING);
+  writeFileSync(path, `${JSON.stringify({ reviewed: false, onsets, problems }, null, 2)}\n`);
+
+  const clicks = samples.map(v => v / 2);
+  for (const onset of onsets) {
+    if (onset === null) continue;
+    const start = Math.round(onset * sampleRate);
+    for (let i = 0; i < sampleRate * 0.01 && start + i < clicks.length; i++) clicks[start + i]! += 0.4 * Math.sin((2 * Math.PI * 3000 * i) / sampleRate);
+  }
+  mkdirSync(CHECKS, { recursive: true });
+  writeFileSync(join(CHECKS, `${guitar}-${take}.wav`), encodeWav(clicks, sampleRate));
+  console.log([`${onsets.filter(t => t !== null).length} of ${onsets.length} notes found`, ...problems, `Listen to ${join(CHECKS, `${guitar}-${take}.wav`)}, then run accept-times`].join('\n'));
+}
+
+function acceptTimes(values: Values): void {
+  const guitar = guitarOf(values);
+  const take = need(values, 'take');
+  const path = timesPathOf(guitar, take);
+  if (!existsSync(path)) throw new Error(`${guitar}-${take} has no note times yet; run align first`);
+  const times = readTimes(path);
+  times.onsets.forEach((time, i) => {
+    if (typeof time !== 'number') throw new Error(`In ${path}, note ${i + 1} has no time; fill it in, or correct the TAB and align again`);
+    if (i && time <= times.onsets[i - 1]!) throw new Error(`In ${path}, note ${i + 1} comes before note ${i}`);
+  });
+  writeFileSync(path, `${JSON.stringify({ ...times, reviewed: true }, null, 2)}\n`);
+}
+
 async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2);
   if (!command || command === 'help') throw new Error(HELP);
   const { values } = parseArgs({ args: rest, options: OPTIONS });
   if (command === 'guitarset') return downloadGuitarSet('solo', console.log);
   if (command === 'eval') return evaluate(values);
+  if (command === 'align') return align(values);
+  if (command === 'accept-times') return acceptTimes(values);
   if (command === 'lock-holdout') return lockHoldout(RECORDINGS_DIR, HOLDOUT_LOCK, guitarOf(values));
   throw new Error(`There is no command "${command}"\n\n${HELP}`);
 }

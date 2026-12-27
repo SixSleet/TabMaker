@@ -3,8 +3,9 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { encodeWav, parseTab, STANDARD_TUNING } from '@tabmaker/core';
-import { beforeEach, expect, test } from 'vitest';
+import { decodeWav, encodeWav, parseTab, STANDARD_TUNING } from '@tabmaker/core';
+import { beforeEach, describe, expect, test } from 'vitest';
+import { syntheticPlucks } from '../../core/test/synthetic.ts';
 
 const MAIN = fileURLToPath(new URL('./main.ts', import.meta.url));
 let dir: string;
@@ -13,7 +14,7 @@ let lock: string;
 
 const run = (...args: string[]) => {
   const { status, stdout, stderr } = spawnSync(process.execPath, [MAIN, ...args], {
-    encoding: 'utf8', env: { ...process.env, TABMAKER_RECORDINGS: dir, TABMAKER_RESULTS: results, TABMAKER_HOLDOUT_LOCK: lock },
+    encoding: 'utf8', env: { ...process.env, TABMAKER_RECORDINGS: dir, TABMAKER_RESULTS: results, TABMAKER_HOLDOUT_LOCK: lock, TABMAKER_CHECKS: join(dir, 'checks') },
   });
   return { status, stdout, stderr };
 };
@@ -62,4 +63,51 @@ test('mistakes give one clear line, not a stack trace', () => {
     expect(stderr).not.toMatch(/\n\s+at /);
     expect(stderr.length).toBeGreaterThan(10);
   }
+});
+
+describe('note times of a recording', () => {
+  const timesPath = () => join(dir, 'acoustic-d05.times.json');
+  const times = () => JSON.parse(readFileSync(timesPath(), 'utf8'));
+  const take = ['--guitar', 'acoustic', '--take', 'd05'];
+  const record = (onsets: number[]) => {
+    writeFileSync(join(dir, 'acoustic-d05.txt'), 'e|---------|\nB|------1--|\nG|---0-----|\nD|2--------|\nA|---------|\nE|---------|\n');
+    writeFileSync(join(dir, 'acoustic-d05.wav'), encodeWav(syntheticPlucks(onsets.map((onset, i) => ({ onset, midi: [52, 55, 60][i]!, length: 0.4 })), 3), 48000));
+  };
+
+  test('align proposes them, accept-times confirms them, eval then uses them', () => {
+    record([0.5, 1, 1.5]);
+    const { status, stdout } = run('align', ...take);
+    expect(status).toBe(0);
+    expect(stdout).toMatch(/3 of 3 notes/);
+    expect(times().reviewed).toBe(false);
+    times().onsets.forEach((t: number, i: number) => expect(Math.abs(t - (0.5 + i / 2))).toBeLessThan(0.01));
+    const clicks = decodeWav(readFileSync(join(dir, 'checks/acoustic-d05.wav')));
+    expect(clicks.samples.length).toBe(3 * 48000);
+
+    const evaluate = ['eval', '--set', 'dev', '--guitar', 'acoustic', '--system', 'perfect', '--note', 'x'];
+    expect(run(...evaluate).stderr).toMatch(/d05.*not reviewed/);
+    expect(run('accept-times', ...take).status).toBe(0);
+    expect(run(...evaluate).stdout).toMatch(/d05.*1\.000/);
+  });
+
+  test('a missing note is shown and blocks acceptance', () => {
+    record([0.5, 1]);
+    expect(run('align', ...take).stdout).toMatch(/2 of 3 notes[^]*note 3 \(string 2, fret 1\) was not found/);
+    expect(run('accept-times', ...take).stderr).toMatch(/note 3 has no time/);
+    expect(times().reviewed).toBe(false);
+  });
+
+  test('times out of order are not accepted', () => {
+    record([0.5, 1, 1.5]);
+    writeFileSync(timesPath(), JSON.stringify({ reviewed: false, onsets: [0.5, 1.5, 1], problems: [] }));
+    expect(run('accept-times', ...take).stderr).toMatch(/note 3 .*before/);
+  });
+
+  test('align never overwrites reviewed times', () => {
+    record([0.5, 1, 1.5]);
+    run('align', ...take);
+    run('accept-times', ...take);
+    expect(run('align', ...take).stderr).toMatch(/already reviewed/);
+    expect(times().reviewed).toBe(true);
+  });
 });

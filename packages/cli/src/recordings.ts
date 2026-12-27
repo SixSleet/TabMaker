@@ -16,7 +16,8 @@ export type TakeSet = 'dev' | 'holdout' | 'cal' | 'test';
 export interface Times {
   /** True once a person or Claude has checked every onset against the audio. */
   reviewed: boolean;
-  onsets: number[];
+  /** Null, in a proposal, for a note that was not found. */
+  onsets: (number | null)[];
 }
 
 export interface Take {
@@ -68,7 +69,7 @@ export function loadTakes(dir: string, guitar: Guitar, set: TakeSet): Take[] {
     const timesPath = join(dir, `${guitar}-${id}.times.json`);
     if (!existsSync(timesPath)) throw new Error(`${guitar}-${id} has no note times yet; run: npm run tab -- align --guitar ${guitar} --take ${id}`);
     const times = JSON.parse(readFileSync(timesPath, 'utf8')) as Times;
-    if (!times.reviewed) throw new Error(`${guitar}-${id}: its note times are not reviewed yet`);
+    if (!times.reviewed || times.onsets.includes(null)) throw new Error(`${guitar}-${id}: its note times are not reviewed yet`);
     if (times.onsets.length !== positions.length) throw new Error(`${guitar}-${id}: the TAB has ${positions.length} notes but there are ${times.onsets.length} times`);
     return {
       id,
