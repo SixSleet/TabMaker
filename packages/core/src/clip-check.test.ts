@@ -43,6 +43,18 @@ describe('finds what would spoil the measurements', () => {
   });
   test('too quiet', () => expect(kinds(clip(0).map(v => v * 0.02))).toContain('quiet'));
   test('clipping', () => expect(kinds(clip().map(v => Math.max(-0.99, Math.min(0.99, v * 6))))).toContain('clipped'));
+  test('clipping that resampling has smoothed over', () => {
+    const loud = clip().map(v => Math.max(-0.99, Math.min(0.99, v * 4)));
+    const step = 48000 / 44100;
+    const resampled = new Float32Array(Math.floor(loud.length / step) - 1).map((_, i) => {
+      const at = Math.floor(i * step);
+      const t = i * step - at;
+      return loud[at]! * (1 - t) + loud[at + 1]! * t;
+    });
+    // The low-pass of a real resampler, which makes flat tops wavy.
+    const smooth = resampled.map((v, i) => -0.08 * (resampled[i - 2] ?? 0) + 0.2 * (resampled[i - 1] ?? 0) + 0.76 * v + 0.2 * (resampled[i + 1] ?? 0) - 0.08 * (resampled[i + 2] ?? 0));
+    expect(checkClip(smooth, 44100).problems.map(p => p.kind)).toEqual(['clipped']);
+  });
   test('a noisy room', () => expect(kinds(clip(0.03))).toEqual(['noisy']));
   test('missing treble', () => expect(kinds(telephone(clip().subarray(0, RATE * 6)))).toEqual(['muffled']));
   test('a noise gate, which cuts the end of notes', () => expect(kinds(gate(clip()))).toContain('gated'));

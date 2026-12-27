@@ -16,5 +16,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["packages/*/src", "apps/*/src", "apps/*/test", "*.config.ts"]
+  "include": ["packages/*/src", "apps/*/src", "apps/*/test", "*.config.ts", "apps/*/*.config.ts"]
 }

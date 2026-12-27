@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>TabMaker recorder</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-state="idle">
+    <header>
+      <fieldset>
+        <legend class="unseen">Guitar</legend>
+        <label><input type="radio" name="guitar" value="acoustic" checked /><span>Acoustic</span></label>
+        <label><input type="radio" name="guitar" value="x6" /><span>Sire X6</span></label>
+      </fieldset>
+      <label class="unseen" for="take">Take</label>
+      <select id="take"></select>
+      <p id="instructions"></p>
+    </header>
+    <main id="tab"></main>
+    <footer>
+      <p id="status" role="status"></p>
+      <meter id="level" min="0" max="1" value="0" aria-label="Sound level"></meter>
+      <div id="result" hidden>
+        <ul id="problems"></ul>
+        <audio id="playback" controls></audio>
+      </div>
+      <div id="actions">
+        <button id="save" hidden>Save</button>
+        <button id="record">Record</button>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -56,6 +56,12 @@ test('the holdout is guarded, scored once and shows totals only', () => {
   expect(run(...args, '--milestone', 'M3').stderr).toMatch(/already/);
 });
 
+test('help is not a failure', () => {
+  const { status, stdout } = run('help');
+  expect(status).toBe(0);
+  expect(stdout).toMatch(/guitarset/);
+});
+
 test('mistakes give one clear line, not a stack trace', () => {
   for (const args of [[], ['evil'], ['eval', '--sett', 'dev'], ['eval', '--set', 'dev', '--guitar', 'banjo', '--system', 'perfect', '--note', 'x']]) {
     const { status, stderr } = run(...args);

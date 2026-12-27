@@ -128,7 +128,8 @@ function acceptTimes(values: Values): void {
 
 async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2);
-  if (!command || command === 'help') throw new Error(HELP);
+  if (command === 'help') return console.log(HELP);
+  if (!command) throw new Error(HELP);
   const { values } = parseArgs({ args: rest, options: OPTIONS });
   if (command === 'guitarset') return downloadGuitarSet('solo', console.log);
   if (command === 'eval') return evaluate(values);

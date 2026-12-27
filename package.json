@@ -6,10 +6,13 @@
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "test": "vitest run",
+    "e2e": "npm run e2e --workspace @tabmaker/recorder --",
     "typecheck": "tsc -p tsconfig.json",
-    "tab": "node packages/cli/src/main.ts"
+    "tab": "node packages/cli/src/main.ts",
+    "recorder": "npm run dev --workspace @tabmaker/recorder --"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/node": "^22.20.0",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",
