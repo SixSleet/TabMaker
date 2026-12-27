@@ -24,7 +24,7 @@ OK. They show whether the iPhone filters the sound. If so, we fix that before yo
 | Tuning | Standard, checked with a tuner before each session |
 | Start | 2 seconds of silence, then play |
 | Playing | One note at a time, no bends or slides. Pick every note in the scripts. Hammer-ons and pull-offs are fine in your own riffs |
-| X6 only | Clean amp, no effects. Pick one pickup-switch position, tone and volume, write them down, and keep them for every take |
+| X6 only | Clean sound. A clean preset is fine, but switch off reverb, delay, chorus and above all compression, which hides how notes fade. Pick one pickup-switch position, tone and volume, write them down, and keep them for every take |
 
 If you play a wrong note, either redo the take or change the TAB to what you actually played. Both are fine; a TAB that
 doesn't match the audio is not.

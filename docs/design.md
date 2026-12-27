@@ -189,7 +189,7 @@ measurement or shown to you at the milestone review.
 
 ## 8. Decisions
 
-- **Phone:** iPhone 14. **Guitars:** Sire X6 (6-string electric, two humbuckers) and an acoustic, assumed steel-string.
+- **Phone:** iPhone 14. **Guitars:** Sire X6 (6-string electric, two humbuckers) and a steel-string acoustic.
 - **Acoustic first, then the X6.** The iPhone hears an acoustic directly, with no amp in between; GuitarSet is also
   acoustic; and the inharmonicity study found fewer string errors on acoustic than electric.
 - **Each guitar has its own calibration, held-out set and 0.90 target.** Scores are never averaged, so a weak guitar
