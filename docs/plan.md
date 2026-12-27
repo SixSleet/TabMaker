@@ -1,6 +1,6 @@
 # TabMaker: milestone plan
 
-Status: **draft, waiting for approval.** See [design.md](design.md) for the reasoning.
+Status: **approved 2026-12-27.** See [design.md](design.md) for the reasoning. Current detail: [M0](plans/m0-harness.md).
 
 Every milestone: own branch and PR, tests first, small commits. `RESULTS.md` gets a row after every change that can
 affect accuracy, including regressions. Each ends with scores and failure cases, then I stop for your review.
@@ -16,8 +16,8 @@ affect accuracy, including regressions. Each ends with scores and failure cases,
 | Time alignment for your recordings | Times reviewed per take; note-count mismatches reported, not guessed |
 | `eval` command and `RESULTS.md` writer | Perfect input scores 1.0; holdout refused without its flag |
 
-**From you:** create the public Pages repo and turn Pages on (I can't do either from here; I'll give exact steps), the
-two test clips, then day 1 on the acoustic.
+**From you:** make this repo public and turn Pages on (I can't do either from here), create the private recordings repo,
+the two test clips, then day 1 on the acoustic.
 
 ## M1: Single notes from WAV
 

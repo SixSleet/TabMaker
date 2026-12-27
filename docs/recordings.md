@@ -31,17 +31,19 @@ doesn't match the audio is not.
 
 ## Where files go
 
-One folder per guitar, `acoustic` and `x6`, with identical contents:
+In your **private** `tabmaker-recordings` repo, never in this one, which will be public. No folders needed: the recorder
+page names each file `<guitar>-<take>.wav`, with `acoustic` or `x6` as the guitar.
 
-    recordings/acoustic/setup.txt   strings and their age, pick or fingers, distance, both dates (X6: amp and pickup settings)
-    recordings/acoustic/t00.wav
-    recordings/acoustic/cal/        cal-a-s6.wav … cal-a-s1.wav, pairs-a.wav, cal-b-s6.wav … cal-b-s1.wav
-    recordings/acoustic/dev/        d01.wav … d06.wav,  d05.txt, d06.txt
-    recordings/acoustic/holdout/    h01.wav … h06.wav,  h04.txt, h05.txt, h06.txt
+| Files | What |
+|---|---|
+| `acoustic-t00.wav` | Test clip |
+| `acoustic-cal-a-s6.wav` … `acoustic-pairs-a.wav` | Calibration |
+| `acoustic-d01.wav` … `acoustic-d06.wav` | Practice set |
+| `acoustic-h01.wav` … `acoustic-h06.wav` | Held-out set |
+| `acoustic-d05.txt`, `-d06`, `-h04`, `-h05`, `-h06` | TAB of your own riffs, laid out like the scripts below |
+| `acoustic-setup.txt` | Strings and their age, pick or fingers, distance, both dates. X6: also amp and pickup settings |
 
-`.txt` files are your own riffs as ASCII TAB, laid out like the scripts below. I create the `.txt` files for scripted takes.
-
-Upload them on github.com (*Add file → Upload files*), or attach them here and I'll file them. Each file is about 5 MB.
+Below, takes are named without the guitar prefix. Scripted takes need no `.txt`; I already have those.
 
 ## Day 1
 

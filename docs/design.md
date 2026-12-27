@@ -1,6 +1,6 @@
 # TabMaker: design
 
-Status: **draft, waiting for approval.** No app code exists yet.
+Status: **approved 2026-12-27.**
 Companion documents: [plan.md](plan.md) (milestones), [recordings.md](recordings.md) (what to record).
 
 ## 1. Intent
@@ -148,8 +148,8 @@ so 0.91 is a pass but not proof of a true 0.90.
 | `holdout` | Your target score only; recorded on a different day |
 | GuitarSet solos | External check of string assignment, tested on players not used for tuning |
 
-GuitarSet is CC BY 4.0: free to use with attribution. A script downloads it to a git-ignored folder; two
-annotations have known timing errors, which the importer will flag.
+GuitarSet is CC BY 4.0: free to use with attribution. A script downloads it to a git-ignored folder. Two
+annotations have known timing errors; both are chord tracks, and the importer leaves them out.
 
 ### Holdout rules
 
@@ -189,28 +189,15 @@ measurement or shown to you at the milestone review.
 
 ## 8. Decisions
 
-### Settled (your reply)
-
-- **Phone:** iPhone 14. **Guitars:** Sire X6 (electric, two humbuckers) and an acoustic.
-- **Recordings** live in this private repo. Free: about 230 MB for both guitars, against GitHub's 1 GB recommendation.
-- **Hosting:** GitHub Pages, which also means building the recorder page first.
-
-### My proposals from those answers
-
-1. **Acoustic first, then the X6.** The iPhone hears an acoustic directly, with no amp in between; GuitarSet is also
-   acoustic; and the inharmonicity study found fewer string errors on acoustic than electric. The X6 follows through the
-   same steps before M4. If the X6 matters more to you, we swap.
-2. **Each guitar has its own calibration, held-out set and 0.90 target.** Scores are never averaged, so a weak guitar
-   can't hide behind a strong one. The app asks which guitar you're playing.
-3. **A second, public repo that holds only the built app**, for example `tabmaker-app`. GitHub's free plan serves Pages
-   from public repos only. Code, docs and recordings stay private here; anyone with the link could open the app, but it
-   contains none of your audio. *If you have GitHub Pro, Pages works from this repo and no second one is needed.*
-
-### Assumptions to correct if wrong
-
-- Your X6 is the **6-string** (it is also sold as a 7-string).
-- The acoustic has **steel** strings.
-- You can play the X6 through an amp on a clean setting.
+- **Phone:** iPhone 14. **Guitars:** Sire X6 (6-string electric, two humbuckers) and an acoustic, assumed steel-string.
+- **Acoustic first, then the X6.** The iPhone hears an acoustic directly, with no amp in between; GuitarSet is also
+  acoustic; and the inharmonicity study found fewer string errors on acoustic than electric.
+- **Each guitar has its own calibration, held-out set and 0.90 target.** Scores are never averaged, so a weak guitar
+  can't hide behind a strong one. The app asks which guitar you're playing.
+- **Hosting:** GitHub Pages from this repo, which you'll make public. No second app repo.
+- **Recordings never enter this repo.** Making a repo public also publishes its whole history. They go in a separate
+  **private** repo, `tabmaker-recordings`: free, about 230 MB for both guitars, against GitHub's 1 GB recommendation.
+  Your own riffs' TAB and the note times go there too. CI fails if an audio file is ever added here.
 
 ## Sources
 
