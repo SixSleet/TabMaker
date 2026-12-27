@@ -90,6 +90,15 @@ test('when the phone takes the audio away, recording stops and says so', async (
   });
 });
 
+test('if the audio engine never starts, the page says so and can be tried again', async ({ baseURL }) => {
+  await withMicrophone(plucks, baseURL!, async page => {
+    await page.evaluate(() => { AudioContext.prototype.resume = () => new Promise(() => {}); });
+    await page.getByRole('button', { name: 'Record', exact: true }).click();
+    await expect(page.getByText(/did not start.*Tap Record again/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Record', exact: true })).toBeEnabled();
+  });
+});
+
 test('clipped sound is reported, but can be kept', async ({ baseURL }) => {
   await withMicrophone(plucks.map(v => Math.max(-1, Math.min(1, v * 5))), baseURL!, async page => {
     await record(page, 3000);

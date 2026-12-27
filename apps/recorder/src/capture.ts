@@ -40,7 +40,8 @@ export async function startCapture(onLevel: (peak: number) => void, onInterrupte
 
   try {
     await context.audioWorklet.addModule('./capture-worklet.js');
-    await context.resume();
+    // Safari can leave this pending for ever instead of failing.
+    await Promise.race([context.resume(), new Promise((_, reject) => setTimeout(reject, 3000, new Error('the phone gave no answer. Tap Record again.')))]);
     const node = new AudioWorkletNode(context, 'capture', { numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit' });
     node.port.onmessage = ({ data }: MessageEvent<Float32Array>) => {
       firstBlockAt ||= performance.now();

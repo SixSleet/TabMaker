@@ -71,3 +71,8 @@ test('a space inside a TAB line is an error, not a silent cut-off', () => {
 test('rejects text with no TAB in it', () => {
   expect(() => parseTab('hello', T)).toThrow(/no TAB/);
 });
+
+test('Windows line endings are fine', () => {
+  const text = formatTab([{ string: 6, fret: 3 }, { string: 1, fret: 12 }], T);
+  expect(parseTab(text.replaceAll('\n', '\r\n'), T)).toEqual(parseTab(text, T));
+});

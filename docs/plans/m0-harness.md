@@ -68,7 +68,7 @@ Tests: perfect scores 1.0 everywhere; `RESULTS.md` row appended, never rewritten
 with unreviewed times.
 
 ### 6. Time alignment
-Files: `packages/cli/src/align.ts` + tests. Produces: `proposeTimes(samples, rate, positions, tuning): Alignment` with per-note `onset`, `confidence`, and `problems[]`.
+Files: `packages/cli/src/align.ts` + tests. Produces: `proposeTimes(samples, rate, positions, tuning): Alignment` with `onsets[]` (null where a note was not found) and `problems[]`.
 Method: spectral-rise onset candidates, then dynamic programming that assigns the TAB's notes in order, scored by candidate strength and how strongly
 the expected pitch sounds after it. Doesn't use basic-pitch.
 

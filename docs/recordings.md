@@ -7,7 +7,7 @@ session.
 
 ## Before anything else: one test clip per guitar
 
-**Nothing to record yet.** I'll send you a link to the recorder page first, because the clips must come through it.
+**Nothing to record until the recorder page is online**, because the clips must come through it.
 
 Then record `t00.wav` on each guitar: all six open strings, low to high, each ringing 3 seconds. Send both and wait for my
 OK. They show whether the iPhone filters the sound. If so, we fix that before you spend time on the rest.
@@ -28,6 +28,14 @@ OK. They show whether the iPhone filters the sound. If so, we fix that before yo
 
 If you play a wrong note, either redo the take or change the TAB to what you actually played. Both are fine; a TAB that
 doesn't match the audio is not.
+
+## How to record and hand over a take
+
+1. Open the recorder page in Safari, pick the guitar and the take, tap **Record**.
+2. Amber screen: stay quiet. Teal screen: play. Tap **Stop** at the end and let the last note ring out first.
+3. The page checks the take. If it reports a problem, fix it and tap **Record again**.
+4. Tap **Save**, then **Save to Files**.
+5. On github.com open your private `tabmaker-recordings` repo, then **Add file > Upload files**. Takes under 4 minutes fit GitHub's 25 MB limit.
 
 ## Where files go
 

@@ -32,11 +32,12 @@ function attackCurve(samples: Float32Array, rate: number): Float32Array {
   const spectrum = createSpectrum(size);
   const lag = 4; // compare with 10 ms earlier
   const loud = samples.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
-  const frames = Array.from({ length: Math.ceil(samples.length / rate / HOP_S) }, (_, i) =>
-    spectrum(samples, Math.round(i * HOP_S * rate) - size / 2).map(m => Math.log1p((1000 * m) / (loud || 1))));
-  return Float32Array.from(frames, (frame, i) => {
-    const before = frames[i - lag];
-    return before ? frame.reduce((sum, m, k) => sum + Math.max(0, m - before[k]!), 0) : 0;
+  const recent: Float32Array[] = [];
+  return new Float32Array(Math.ceil(samples.length / rate / HOP_S)).map((_, i) => {
+    const frame = spectrum(samples, Math.round(i * HOP_S * rate) - size / 2).map(m => Math.log1p((1000 * m) / (loud || 1)));
+    const before = recent.length === lag ? recent.shift()! : frame;
+    recent.push(frame);
+    return frame.reduce((sum, m, k) => sum + Math.max(0, m - before[k]!), 0);
   });
 }
 
@@ -64,7 +65,7 @@ function findAttacks(samples: Float32Array, rate: number, low: number, high: num
   const peaks: number[] = [];
   const reach = Math.round(MIN_GAP_S / HOP_S);
   const background = median([...curve]);
-  const top = Math.max(...curve);
+  const top = curve.reduce((a, b) => Math.max(a, b), 0);
   curve.forEach((v, i) => {
     if (v <= background + 0.05 * (top - background) || v < 1) return;
     for (let j = i - reach; j <= i + reach; j++) if ((curve[j] ?? 0) > v || (curve[j] === v && j < i)) return;
