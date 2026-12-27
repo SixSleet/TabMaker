@@ -5,10 +5,11 @@ Companion documents: [plan.md](plan.md) (milestones), [recordings.md](recordings
 
 ## 1. Intent
 
-A phone app that records one guitarist, on one guitar, and writes correct TAB.
-Success is measured, not judged by eye: **string+fret F1 ≥ 0.90 on your held-out single-note recordings**.
+A phone app that records one guitarist, on their own two guitars, and writes correct TAB.
+Success is measured, not judged by eye: **string+fret F1 ≥ 0.90 on your held-out single-note recordings**,
+for each guitar separately.
 
-- **Goals:** accuracy on your guitar and playing; everything on-device; free; offline after first load.
+- **Goals:** accuracy on your guitars and playing; everything on-device; free; offline after first load.
 - **Non-goals for now:** camera tracking, bends, slides, rhythm notation, other people's guitars.
 - **Would count as failure:** a good score reached by loosening the metric, tuning on the held-out
   set, or testing on synthetic audio.
@@ -29,7 +30,7 @@ anything that matters. Audio numbers use 12 GuitarSet solo tracks (2 per player,
 | Random train/test splits mislead | A 2026 browser string classifier scored 97% on a shuffled split but 87% on a recording session it had never seen. | Split by **recording session**, never by note. |
 
 Published context: the best GuitarSet result I read for notes with the correct string is F1 0.51 (FretNet),
-for a general model on unseen players, chords included. Calibrating to *one* guitar is what makes 0.90 plausible.
+for a general model on unseen players, chords included. Calibrating to *your* guitar is what makes 0.90 plausible.
 It is **not guaranteed**.
 
 ### The accuracy budget
@@ -104,7 +105,8 @@ Otherwise the harness would score something you don't use.
 
 Versions: Angular 22 with TypeScript 6.0 (Angular 22 rejects 7.x), tfjs 3.21 (required by basic-pitch), Vitest, npm workspaces.
 
-**Tuning** is data (`[40,45,50,55,59,64]` = E A D G B E, plus fret count), passed in everywhere, never hard-coded.
+**Tuning** is data (`[40,45,50,55,59,64]` = E A D G B E, plus fret count), passed in everywhere, never hard-coded. The number of
+strings comes from that list. A **guitar profile** is a name, a tuning and a calibration.
 
 **TAB files.** References are plain ASCII TAB you can type. The harness adds times in a JSON file beside it.
 The app exports the same two formats, so a corrected take can become test data.
@@ -117,7 +119,8 @@ The app exports the same two formats, so a corrected take can become test data.
   so TAB is not live.
 - Tap a note → other positions for the same pitch, most likely first; also change pitch, delete, add.
 - Playback: your recording with a cursor on the TAB. Storage: IndexedDB. Export: `.txt`, `.json`, `.wav`.
-- Service worker caches the app, model (0.9 MB) and WASM (0.4 MB). Any static HTTPS host works.
+- Service worker caches the app, model (0.9 MB) and WASM (0.4 MB). GitHub Pages is enough: the app needs no
+  special server headers.
 
 ## 6. Measurement
 
@@ -179,21 +182,35 @@ measurement or shown to you at the milestone review.
 | Risk | Response |
 |---|---|
 | Phone processing removes the detail that identifies strings. Older iOS filtered high frequencies; WebKit's developers believe it's fixed when echo cancellation is off, unconfirmed. | One test clip before you record anything else |
-| Nylon strings, or distortion on an electric, weaken the string evidence | Tell me your setup; record electric clean |
+| Electric tone varies: amp settings, pickup switch and tone knob all change the sound | Clean amp; one fixed setting per calibration. Changing it means recalibrating |
 | Fast notes leave too little sound (the median note in GuitarSet solos lasts 0.2 s) | Shorter analysis window, lean on playability, report score by note length |
 | Calibration goes stale as strings age | Two calibration sessions on different days measure this |
 | Slow on your phone | Not measured yet; timed in M4 |
 
-## 8. Decisions I need from you
+## 8. Decisions
 
-1. **Approach A**, as above?
-2. **A one-page web recorder as the first deliverable of M0.** It records through the same browser path as the final
-   app, so calibration stays valid. It needs an HTTPS host; I suggest Cloudflare Pages
-   (GitHub Pages on the free plan only serves public repos).
-   *Alternative:* a native recorder app: nothing to build, but we may have to re-record.
-3. **Your recordings committed to this repo** (private, about 110 MB). My workspace is wiped between sessions, so they
-   must live somewhere. If the repo ever goes public, they do too.
-4. **Your setup:** guitar type (steel acoustic, nylon, electric), string gauge if known, and phone model.
+### Settled (your reply)
+
+- **Phone:** iPhone 14. **Guitars:** Sire X6 (electric, two humbuckers) and an acoustic.
+- **Recordings** live in this private repo. Free: about 230 MB for both guitars, against GitHub's 1 GB recommendation.
+- **Hosting:** GitHub Pages, which also means building the recorder page first.
+
+### My proposals from those answers
+
+1. **Acoustic first, then the X6.** The iPhone hears an acoustic directly, with no amp in between; GuitarSet is also
+   acoustic; and the inharmonicity study found fewer string errors on acoustic than electric. The X6 follows through the
+   same steps before M4. If the X6 matters more to you, we swap.
+2. **Each guitar has its own calibration, held-out set and 0.90 target.** Scores are never averaged, so a weak guitar
+   can't hide behind a strong one. The app asks which guitar you're playing.
+3. **A second, public repo that holds only the built app**, for example `tabmaker-app`. GitHub's free plan serves Pages
+   from public repos only. Code, docs and recordings stay private here; anyone with the link could open the app, but it
+   contains none of your audio. *If you have GitHub Pro, Pages works from this repo and no second one is needed.*
+
+### Assumptions to correct if wrong
+
+- Your X6 is the **6-string** (it is also sold as a 7-string).
+- The acoustic has **steel** strings.
+- You can play the X6 through an amp on a clean setting.
 
 ## Sources
 
@@ -202,5 +219,7 @@ measurement or shown to you at the milestone review.
 - [FretNet](https://arxiv.org/abs/2212.03023), string+fret results on GuitarSet
 - [Fretiq](https://arxiv.org/abs/2607.18303), browser string classifier and the split problem
 - [Hjerrild & Christensen 2019](https://vbn.aau.dk/ws/files/333801680/icassp_plucking_position_estimation.pdf), inharmonicity: 1.5% error on isolated notes
+- [Sire X6](https://www.sire-usa.com/products/sire-larry-carlton-x6-6-string-headless) and [Andertons listing](https://www.andertons.co.uk/sire-x6-headless-6string-electric-guitar--transparent-black)
+- GitHub: [Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), [repository size](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
 - [WebKit bug 192932](https://bugs.webkit.org/show_bug.cgi?id=192932), iOS microphone filtering
 - Claude: [model inputs](https://platform.claude.com/docs/en/about-claude/models/overview), [subscription terms](https://code.claude.com/docs/en/legal-and-compliance)

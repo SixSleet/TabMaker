@@ -9,14 +9,15 @@ affect accuracy, including regressions. Each ends with scores and failure cases,
 
 | Build | Done when |
 |---|---|
-| Recorder page (if you approve decision 2) | Your test clip passes a check for clipping, filtering and auto-gain |
+| Recorder page on GitHub Pages | Your iPhone test clips pass a check for clipping, filtering and auto-gain |
 | Metrics: onset, pitch, string+fret | Match `mir_eval` on fixed cases, including extra, missing and doubled notes |
 | ASCII TAB reader, tuning model | Reads all seven scripts in `recordings.md`; clear errors on bad input |
 | GuitarSet download and import | All 360 annotations load; known-bad ones flagged; audio git-ignored |
 | Time alignment for your recordings | Times reviewed per take; note-count mismatches reported, not guessed |
 | `eval` command and `RESULTS.md` writer | Perfect input scores 1.0; holdout refused without its flag |
 
-**From you:** the test clip, then session 1.
+**From you:** create the public Pages repo and turn Pages on (I can't do either from here; I'll give exact steps), the
+two test clips, then day 1 on the acoustic.
 
 ## M1: Single notes from WAV
 
@@ -45,17 +46,22 @@ rule as a floor.
 
 **Done when:** string+fret F1 ≥ 0.90 on `holdout` using calibration A only, or the evidence pack from design section 6.
 
-**From you:** session 2.
+**From you:** day 2 on the acoustic.
+
+### Then the Sire X6
+
+Same recordings, same steps, its own calibration and scores. Its holdout is also used once. **Done when:** ≥ 0.90 on its own
+`holdout`, or its own evidence pack. Record it only after the acoustic results are in, in case they change what I ask for.
 
 ## M4: PWA
 
 1. Record → analyse → TAB. 2. Playback with cursor. 3. Tap to correct. 4. Save and export.
-5. Calibration screen. 6. Install and offline.
+5. Guitar profiles and calibration screen. 6. Install and offline.
 
 **Done when:** the same WAV gives the same TAB in CLI and browser (automated test); works in airplane mode after first
 load; analysis time measured on your phone.
 
-**From you:** try it on your phone. I can test in Chromium here but not on your device.
+**From you:** try it on your phone. I can test in Chromium here, not in Safari on your iPhone 14.
 
 ## M5: Chords
 

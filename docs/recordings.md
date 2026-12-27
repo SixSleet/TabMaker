@@ -1,38 +1,47 @@
 # What to record
 
-About 20 minutes of audio over **two different days**. The gap matters: it shows whether results survive a new day
-instead of memorising one session.
+About 20 minutes of audio per guitar, over **two different days**. A second day shows whether results hold up beyond one
+session.
 
-## Before anything else: one test clip
+**Acoustic first.** Record the Sire X6 only after we have the acoustic results.
 
-Record `t00.wav`: all six open strings, low to high, each ringing 3 seconds. Send it and wait for my OK.
-It shows whether your phone filters the sound. If so, we fix that before you spend time on the rest.
+## Before anything else: one test clip per guitar
+
+**Nothing to record yet.** I'll send you a link to the recorder page first, because the clips must come through it.
+
+Then record `t00.wav` on each guitar: all six open strings, low to high, each ringing 3 seconds. Send both and wait for my
+OK. They show whether the iPhone filters the sound. If so, we fix that before you spend time on the rest.
 
 ## Format
 
 | | |
 |---|---|
 | File | WAV, mono, 48 kHz (44.1 is fine), 16 or 24 bit |
-| Not | MP3, AAC, or default Voice Memos. iPhone Voice Memos set to **Lossless** is acceptable; I convert it |
-| Device | The phone you'll use with the app, 30–50 cm from the guitar, same place every time |
+| How | The recorder page, in Safari on your iPhone 14. It saves in this format |
+| Not | MP3, AAC or Voice Memos |
+| Position | iPhone 30–50 cm from the acoustic's soundhole, or from the amp speaker for the X6. Same place every time |
 | Room | Quiet; no metronome or backing track audible |
 | Tuning | Standard, checked with a tuner before each session |
 | Start | 2 seconds of silence, then play |
 | Playing | One note at a time, no bends or slides. Pick every note in the scripts. Hammer-ons and pull-offs are fine in your own riffs |
-| Electric | Clean tone, no effects |
+| X6 only | Clean amp, no effects. Pick one pickup-switch position, tone and volume, write them down, and keep them for every take |
 
 If you play a wrong note, either redo the take or change the TAB to what you actually played. Both are fine; a TAB that
 doesn't match the audio is not.
 
 ## Where files go
 
-    recordings/setup.txt        guitar, strings and their age, pick or fingers, phone, distance, both dates
-    recordings/t00.wav
-    recordings/cal/             cal-a-s6.wav … cal-a-s1.wav, pairs-a.wav, cal-b-s6.wav … cal-b-s1.wav
-    recordings/dev/             d01.wav … d06.wav,  d05.txt, d06.txt
-    recordings/holdout/         h01.wav … h06.wav,  h04.txt, h05.txt, h06.txt
+One folder per guitar, `acoustic` and `x6`, with identical contents:
+
+    recordings/acoustic/setup.txt   strings and their age, pick or fingers, distance, both dates (X6: amp and pickup settings)
+    recordings/acoustic/t00.wav
+    recordings/acoustic/cal/        cal-a-s6.wav … cal-a-s1.wav, pairs-a.wav, cal-b-s6.wav … cal-b-s1.wav
+    recordings/acoustic/dev/        d01.wav … d06.wav,  d05.txt, d06.txt
+    recordings/acoustic/holdout/    h01.wav … h06.wav,  h04.txt, h05.txt, h06.txt
 
 `.txt` files are your own riffs as ASCII TAB, laid out like the scripts below. I create the `.txt` files for scripted takes.
+
+Upload them on github.com (*Add file → Upload files*), or attach them here and I'll file them. Each file is about 5 MB.
 
 ## Day 1
 
