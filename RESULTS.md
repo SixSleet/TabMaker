@@ -6,6 +6,7 @@ Written by `npm run tab -- eval`. Rows are only ever added, regressions included
 - **Right string**: of the notes with correct pitch, the share on the correct string.
 - **HOLDOUT** rows are the only ones that count towards the 0.90 target.
 - `perfect` and `lowest-fret` are given the true notes; they check the harness and set a floor. They don't listen to audio.
+- `align` is given the true notes in order and has to find their times. It measures the tool that proposes note times, not transcription.
 
 | Date | Commit | Set | System | Notes | Onset P / R / F1 | Pitch P / R / F1 | **String+fret** P / R / F1 | F1 95% range | Right string | What changed |
 |---|---|---|---|---|---|---|---|---|---|---|

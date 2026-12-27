@@ -1,8 +1,9 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { STANDARD_TUNING } from '@tabmaker/core';
+import { encodeWav, STANDARD_TUNING } from '@tabmaker/core';
 import { expect, test } from 'vitest';
+import { syntheticPlucks } from '../../core/test/synthetic.ts';
 import { systemNamed } from './systems.ts';
 
 const ref = [{ onset: 0, pitch: 64, string: 3, fret: 9 }, { onset: 1, pitch: 40, string: 6, fret: 0 }];
@@ -23,6 +24,15 @@ test('"json:folder" scores notes another program wrote', async () => {
   await expect(systemNamed(`json:${dir}`, STANDARD_TUNING)({ ...item, id: 'other' })).rejects.toThrow(/other.json/);
 });
 
+test('"align" gets the notes in order but has to find their times in the audio', async () => {
+  const wavPath = join(mkdtempSync(join(tmpdir(), 'tabmaker-sys-')), 'a.wav');
+  writeFileSync(wavPath, encodeWav(syntheticPlucks([{ midi: 64, onset: 0.7 }, { midi: 40, onset: 1.4 }], 2.5), 48000));
+  const found = await systemNamed('align', STANDARD_TUNING)({ id: 'a', wavPath, ref });
+  expect(found.map(n => [n.string, n.fret, n.pitch])).toEqual([[3, 9, 64], [6, 0, 40]]);
+  expect(found[0]!.onset).toBeCloseTo(0.7, 1);
+  expect(found[1]!.onset).toBeCloseTo(1.4, 1);
+});
+
 test('an unknown name lists the real ones', () => {
-  expect(() => systemNamed('perfekt', STANDARD_TUNING)).toThrow(/perfekt.*perfect, lowest-fret, json:/);
+  expect(() => systemNamed('perfekt', STANDARD_TUNING)).toThrow(/perfekt.*perfect, lowest-fret, align, json:/);
 });

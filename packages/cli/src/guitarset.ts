@@ -53,7 +53,7 @@ export function loadGuitarSet(part: Part, dir = GUITARSET_DIR): GuitarSetItem[] 
     }));
 }
 
-async function retry<T>(work: () => Promise<T>, attempts = 4): Promise<T> {
+async function retry<T>(work: () => Promise<T>, attempts = 7): Promise<T> {
   for (let i = 1; ; i++) {
     try {
       return await work();
