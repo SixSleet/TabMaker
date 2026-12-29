@@ -1,6 +1,5 @@
 import { createRequire } from 'node:module';
-import { type Note, positionsFor, type Tuning } from '@tabmaker/core';
-import { PITCHES, type PitchActivity } from '@tabmaker/core/note-model';
+import { type Note, PITCHES, type PitchActivity, positionsFor, type Tuning } from '@tabmaker/core';
 
 type BasicPitch = typeof import('@spotify/basic-pitch');
 // Loaded by path, because the package's front door also starts a second copy of the TensorFlow engine.

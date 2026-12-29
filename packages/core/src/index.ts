@@ -1,5 +1,7 @@
 export * from './clip-check.ts';
+export * from './find-notes.ts';
 export * from './metrics.ts';
+export * from './pitch-activity.ts';
 export * from './resample.ts';
 export * from './spectrum.ts';
 export * from './tab.ts';

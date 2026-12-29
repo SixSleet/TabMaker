@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { decodeWav, type Note, positionsFor, type Tuning } from '@tabmaker/core';
-import { loadNoteModel, type NoteModel, type PitchActivity } from '@tabmaker/core/note-model';
+import { decodeWav, findNotes, type Note, type PitchActivity, positionsFor, type Tuning } from '@tabmaker/core';
+import { loadNoteModel, type NoteModel } from '@tabmaker/core/note-model';
 import { noteModelFiles } from '../../core/test/note-model-files.ts';
 import { proposeTimes } from './align.ts';
 import { stockNotes } from './stock.ts';
@@ -34,6 +34,7 @@ export function systemNamed(name: string, tuning: Tuning): System {
     return item.ref.flatMap((note, i) => (onsets[i] == null ? [] : [{ ...note, onset: onsets[i] }]));
   };
   if (name === 'stock') return async item => stockNotes(await listenTo(item), tuning);
+  if (name === 'single') return async item => findNotes(await listenTo(item), tuning).map(note => ({ ...note, ...positionsFor(tuning, note.pitch)[0]! }));
   if (name.startsWith('json:')) return async item => JSON.parse(readFileSync(join(name.slice(5), `${item.id}.json`), 'utf8')) as Note[];
-  throw new Error(`There is no system "${name}"; choose perfect, lowest-fret, align, stock, json:<folder>`);
+  throw new Error(`There is no system "${name}"; choose perfect, lowest-fret, align, stock, single, json:<folder>`);
 }

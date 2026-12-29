@@ -3,7 +3,8 @@ import { memory } from '@tensorflow/tfjs-core';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { noteModelFiles } from '../test/note-model-files.ts';
 import { syntheticPlucks } from '../test/synthetic.ts';
-import { LOWEST_PITCH, loadNoteModel, type NoteModel, PITCHES, type PitchActivity } from './note-model.ts';
+import { loadNoteModel, type NoteModel } from './note-model.ts';
+import { LOWEST_PITCH, PITCHES, type PitchActivity } from './pitch-activity.ts';
 
 let model: NoteModel;
 beforeAll(async () => { model = await loadNoteModel(noteModelFiles()); }, 30_000);

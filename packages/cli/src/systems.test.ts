@@ -40,6 +40,14 @@ test('"stock" listens to the recording', async () => {
   expect(found.some(n => n.pitch === 64 && Math.abs(n.onset - 0.7) < 0.05)).toBe(true);
 }, 30_000);
 
+test('"single" hears one note at a time and puts it at the lowest fret', async () => {
+  const wavPath = join(mkdtempSync(join(tmpdir(), 'tabmaker-sys-')), 'a.wav');
+  writeFileSync(wavPath, encodeWav(syntheticPlucks([{ midi: 45, onset: 0.7 }, { midi: 65, onset: 1.4 }], 2.5), 48000));
+  const found = await systemNamed('single', STANDARD_TUNING)({ id: 'a', wavPath, ref: [] });
+  expect(found.map(n => [n.pitch, n.string, n.fret])).toEqual([[45, 5, 0], [65, 1, 1]]);
+  expect(found[0]!.onset).toBeCloseTo(0.7, 1);
+}, 30_000);
+
 test('an unknown name lists the real ones', () => {
-  expect(() => systemNamed('perfekt', STANDARD_TUNING)).toThrow(/perfekt.*perfect, lowest-fret, align, stock, json:/);
+  expect(() => systemNamed('perfekt', STANDARD_TUNING)).toThrow(/perfekt.*perfect, lowest-fret, align, stock, single, json:/);
 });

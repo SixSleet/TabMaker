@@ -16,3 +16,6 @@ Written by `npm run tab -- eval`. Rows are only ever added, regressions included
 | 2026-12-29 | 8c06762 | GuitarSet tune | lowest-fret | 4035 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 0.167 / 0.167 / 0.167 | 0.139–0.197 | 0.167 | Floor for string choice on the M1 sets |
 | 2026-12-29 | 8c06762 | GuitarSet check | lowest-fret | 4702 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 0.283 / 0.283 / 0.283 | 0.255–0.312 | 0.283 | Floor for string choice on the M1 sets |
 | 2026-12-29 | 8c06762 | IDMT licks | lowest-fret | 642 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 0.327 / 0.327 / 0.327 | 0.247–0.415 | 0.327 | Floor for string choice on the M1 sets |
+| 2026-12-29 | 225bea4 | GuitarSet tune | stock | 4035 | 0.813 / 0.902 / 0.855 | 0.805 / 0.893 / 0.847 | 0.133 / 0.148 / 0.140 | 0.117–0.165 | 0.165 | Baseline: basic-pitch, unmodified decoder |
+| 2026-12-29 | 225bea4 | GuitarSet check | stock | 4702 | 0.853 / 0.895 / 0.873 | 0.844 / 0.886 / 0.864 | 0.242 / 0.254 / 0.248 | 0.222–0.273 | 0.287 | Baseline: basic-pitch, unmodified decoder |
+| 2026-12-29 | 225bea4 | IDMT licks | stock | 642 | 0.626 / 0.992 / 0.768 | 0.626 / 0.992 / 0.768 | 0.204 / 0.322 / 0.250 | 0.185–0.314 | 0.325 | Baseline: basic-pitch, unmodified decoder |

@@ -1,11 +1,8 @@
 import { setWasmPaths } from '@tensorflow/tfjs-backend-wasm';
 import { type GraphModel, loadGraphModel } from '@tensorflow/tfjs-converter';
 import { io, ready, setBackend, type Tensor, tensor3d } from '@tensorflow/tfjs-core';
+import { PITCHES, type PitchActivity } from './pitch-activity.ts';
 import { resample } from './resample.ts';
-
-/** basic-pitch's network covers the 88 piano keys, A0 to C8. */
-export const PITCHES = 88;
-export const LOWEST_PITCH = 21;
 
 const RATE = 22050;
 /** Samples per row of output. */
@@ -22,15 +19,6 @@ export interface NoteModelFiles {
   weights: ArrayBuffer;
   /** Folder or URL of the tfjs-backend-wasm files, with a slash at the end. */
   wasmFolder: string;
-}
-
-/** For every row (about 11.6 ms) and pitch, from 0 to 1: does it sound, and does it start here? Stored row by row. */
-export interface PitchActivity {
-  rows: number;
-  frames: Float32Array;
-  onsets: Float32Array;
-  /** Start of a row in seconds. Windows don't hold a whole number of rows, so this isn't a plain multiple. */
-  timeOf(row: number): number;
 }
 
 export interface NoteModel {
