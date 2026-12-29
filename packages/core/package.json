@@ -1,1 +1,15 @@
-{ "name": "@tabmaker/core", "version": "0.0.0", "private": true, "type": "module", "exports": "./src/index.ts" }
+{
+  "name": "@tabmaker/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./note-model": "./src/note-model.ts"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs-backend-wasm": "3.21.0",
+    "@tensorflow/tfjs-converter": "3.21.0",
+    "@tensorflow/tfjs-core": "3.21.0"
+  }
+}

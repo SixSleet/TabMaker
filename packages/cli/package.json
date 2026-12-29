@@ -1,1 +1,10 @@
-{ "name": "@tabmaker/cli", "version": "0.0.0", "private": true, "type": "module", "dependencies": { "@tabmaker/core": "*" } }
+{
+  "name": "@tabmaker/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@spotify/basic-pitch": "1.0.1",
+    "@tabmaker/core": "*"
+  }
+}

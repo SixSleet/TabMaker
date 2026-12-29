@@ -13,3 +13,6 @@ Written by `npm run tab -- eval`. Rows are only ever added, regressions included
 | 2026-12-27 | 52932b3 | GuitarSet solo | perfect | 16861 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000–1.000 | 1.000 | Harness check: the reference scored against itself |
 | 2026-12-27 | 52932b3 | GuitarSet solo | lowest-fret | 16861 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 0.310 / 0.310 / 0.310 | 0.292–0.330 | 0.310 | Floor for string choice: true notes, always the lowest fret |
 | 2026-12-27 | f69e5ca | GuitarSet solo | align | 16861 | 0.948 / 0.882 / 0.914 | 0.940 / 0.874 / 0.906 | 0.939 / 0.873 / 0.905 | 0.897–0.912 | 0.999 | Note-time tool: finds the times of known notes, double-stops included |
+| 2026-12-29 | 8c06762 | GuitarSet tune | lowest-fret | 4035 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 0.167 / 0.167 / 0.167 | 0.139–0.197 | 0.167 | Floor for string choice on the M1 sets |
+| 2026-12-29 | 8c06762 | GuitarSet check | lowest-fret | 4702 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 0.283 / 0.283 / 0.283 | 0.255–0.312 | 0.283 | Floor for string choice on the M1 sets |
+| 2026-12-29 | 8c06762 | IDMT licks | lowest-fret | 642 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 0.327 / 0.327 / 0.327 | 0.247–0.415 | 0.327 | Floor for string choice on the M1 sets |
