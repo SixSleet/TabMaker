@@ -60,13 +60,13 @@ All on the tuning players, starting from 0.923-0.929 depending on the other sett
 | Idea | Gain | Why dropped |
 |---|---|---|
 | Glides: a bend continues the note | 0.000 | No effect once the sounding level was right |
-| Attack loudness as evidence in the path search | up to 0.005 | Same gain as a stricter sounding level |
+| Attack loudness as evidence in the path search | up to 0.005 | Most of it came from other settings; a stricter sounding level gives 0.003 without extra code |
 | Moving late notes back to the attack in the sound | 0.001-0.003 | Shrank to 4 notes in the final version; costs computing time |
 | Listening twice, the second time at another pitch | 0.001 | Doubles the computing time |
 | A small trained model weighing 19 clues, tested on unseen players | 0.001 | Same ceiling |
-| Shortest note 93 ms instead of 81 ms | 0.001 | Would block fast playing, which the tuning set hardly contains |
+| Shortest note 93 ms instead of 81 ms | 0.002 | Would block fast playing, which the tuning set hardly contains |
 
-Not needed: an octave check. One-note-at-a-time decoding already cut wrong-octave notes from 202 to 3.
+Not needed: an octave check. One-note-at-a-time decoding already cut wrong-octave notes from 202 to 2.
 
 ## Early warning for M3: can six open strings tell strings apart?
 
