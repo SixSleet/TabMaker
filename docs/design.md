@@ -1,6 +1,6 @@
 # TabMaker: design
 
-Status: **approved 2026-12-27.**
+Status: **approved 2026-12-27, data plan changed 2026-12-29** (sections 6 and 8).
 Companion documents: [plan.md](plan.md) (milestones), [recordings.md](recordings.md) (what to record).
 
 ## 1. Intent
@@ -143,13 +143,21 @@ so 0.91 is a pass but not proof of a true 0.90.
 
 | Set | Used for |
 |---|---|
-| `cal` | Fitting the string classifier |
-| `dev` | Tuning and failure analysis |
-| `holdout` | Your target score only; recorded on a different day |
-| GuitarSet solos | External check of string assignment, tested on players not used for tuning |
+| GuitarSet, players 00-02 | **All tuning.** Solo tracks with at most 5% double-stops: 42 tracks, 4,035 notes |
+| GuitarSet, players 03-05 | Check only, same rule: 60 tracks, 4,702 notes. Acoustic |
+| IDMT-SMT-Guitar licks | Check only. Three electrics, one a Les Paul with two humbuckers like the X6 |
+| `cal` | Your guitar's calibration: `t00`, plus more only if needed |
+| `holdout` | Your target score only |
 
-GuitarSet is CC BY 4.0: free to use with attribution. A script downloads it to a git-ignored folder. Two
-annotations have known timing errors; both are chord tracks, and the importer leaves them out.
+"Check only" means no setting is chosen by looking at it. I report totals there and take failure cases from the tuning players.
+
+- **GuitarSet** is CC BY 4.0: free to use with attribution. Two annotations have known timing errors; both are chord tracks, and the
+  importer leaves them out. basic-pitch was trained on most of it, so its pitch scores there are flattering.
+- **[IDMT-SMT-Guitar](https://zenodo.org/records/7544110)** is CC BY-NC-ND 4.0: free for non-commercial use, unmodified. We only
+  measure with it. **Nothing in the app may be fitted on it.** basic-pitch's paper doesn't list it as training data, so it's
+  the clean check of note detection.
+
+Scripts download both to a git-ignored folder. Neither is ever committed.
 
 ### Holdout rules
 
@@ -190,6 +198,8 @@ measurement or shown to you at the milestone review.
 ## 8. Decisions
 
 - **Phone:** iPhone 14. **Guitars:** Sire X6 (6-string electric, two humbuckers) and a steel-string acoustic.
+- **Few recordings (2026-12-29).** You record `t00` and one or two held-out takes per guitar, instead of about 20 minutes. The price is
+  a wider margin on the final score, and calibration may need more than `t00`.
 - **Acoustic first, then the X6.** The iPhone hears an acoustic directly, with no amp in between; GuitarSet is also
   acoustic; and the inharmonicity study found fewer string errors on acoustic than electric.
 - **Each guitar has its own calibration, held-out set and 0.90 target.** Scores are never averaged, so a weak guitar

@@ -1,15 +1,19 @@
 # What to record
 
-About 20 minutes of audio per guitar, over **two different days**. A second day shows whether results hold up beyond one
-session.
+**Changed 2026-12-29: you need far less than this guide first asked for.**
 
-**Acoustic first.** Record the Sire X6 only after we have the acoustic results.
+| When | What | Per guitar |
+|---|---|---|
+| M1 and M2 | **Nothing** | |
+| Before M3 | `t00`: six open strings | 20 seconds |
+| Before M3, only if tests show `t00` isn't enough | A few calibration takes; I'll say which | A few minutes |
+| End of M3 | One or two held-out takes: `h01`, and `h04` if you're willing to write the TAB of a riff | 1-2 minutes each |
+
+Everything below is the full protocol those takes come from. Use it for *how* to record; the table above says *what*.
 
 ## Before anything else: one test clip per guitar
 
-**Nothing to record until the recorder page is online**, because the clips must come through it.
-
-Then record `t00.wav` on each guitar: all six open strings, low to high, each ringing 3 seconds. Send both and wait for my
+Not needed until M3. Record `t00.wav` on each guitar: all six open strings, low to high, each ringing 3 seconds. Send both and wait for my
 OK. They show whether the iPhone filters the sound. If so, we fix that before you spend time on the rest.
 
 ## Format
