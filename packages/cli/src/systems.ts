@@ -5,6 +5,8 @@ import { proposeTimes } from './align.ts';
 
 export interface Item {
   id: string;
+  /** Player or guitar, for sets that have several. */
+  group?: string;
   wavPath: string;
   ref: Note[];
 }

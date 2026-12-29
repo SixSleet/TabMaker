@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { decodeWav, encodeWav, scoreNotes, STANDARD_TUNING, total } from '@tabmaker/core';
 import { proposeTimes } from './align.ts';
-import { downloadGuitarSet, loadGuitarSet } from './guitarset.ts';
+import { downloadGuitarSet, loadGuitarSet, loadSingleNoteSolos } from './guitarset.ts';
+import { downloadIdmt, loadIdmtLicks } from './idmt.ts';
+import { runAll } from './pool.ts';
 import { checkHoldout, type Guitar, HOLDOUT_LOCK, holdoutLabel, loadTakes, lockHoldout, readTab, RECORDINGS_DIR, type Times } from './recordings.ts';
 import { appendResult, describeScore } from './results.ts';
 import { type Item, systemNamed } from './systems.ts';
@@ -18,9 +20,12 @@ const CHECKS = process.env['TABMAKER_CHECKS'] ?? `${REPO}data/checks`;
 const HELP = `Usage: npm run tab -- <command>
 
   guitarset                      download the GuitarSet solo tracks (about 350 MB)
-  eval --set guitarset|dev|holdout --system NAME --note "what changed"
-       [--guitar acoustic|x6]    needed for dev and holdout
-       [--milestone M3]          needed for holdout
+  idmt                           download the electric guitar licks (about 390 MB)
+  eval --set SET --system NAME --note "what changed"
+       tune                      GuitarSet single-note solos, players 00-02: choose settings here
+       check, idmt               players 03-05, and electric guitars: never choose settings here
+       guitarset                 all GuitarSet solos, double-stops included
+       dev, holdout              own takes; needs --guitar acoustic|x6, and for holdout --milestone M3
   align --guitar NAME --take d01
                                  propose when each TAB note was played, and write a copy with clicks
   accept-times --guitar NAME --take d01
@@ -59,8 +64,10 @@ function commitId(): string {
 function itemsFor(values: Values): { label: string; items: Item[]; secret: boolean } {
   const set = need(values, 'set');
   if (set === 'guitarset') return { label: 'GuitarSet solo', items: loadGuitarSet('solo'), secret: false };
+  if (set === 'tune' || set === 'check') return { label: `GuitarSet ${set}`, items: loadSingleNoteSolos(set), secret: false };
+  if (set === 'idmt') return { label: 'IDMT licks', items: loadIdmtLicks(), secret: false };
   if (set === 'dev') return { label: `dev ${guitarOf(values)}`, items: loadTakes(RECORDINGS_DIR, guitarOf(values), 'dev'), secret: false };
-  if (set !== 'holdout') throw new Error(`--set must be guitarset, dev or holdout, not "${set}"`);
+  if (set !== 'holdout') throw new Error(`--set must be tune, check, idmt, guitarset, dev or holdout, not "${set}"`);
   const guitar = guitarOf(values);
   const results = existsSync(RESULTS) ? readFileSync(RESULTS, 'utf8') : '';
   checkHoldout({ dir: RECORDINGS_DIR, lock: HOLDOUT_LOCK, guitar, milestone: values.milestone, results });
@@ -70,14 +77,13 @@ function itemsFor(values: Values): { label: string; items: Item[]; secret: boole
 async function evaluate(values: Values): Promise<void> {
   const name = need(values, 'system');
   const note = need(values, 'note');
-  const system = systemNamed(name, STANDARD_TUNING);
+  systemNamed(name, STANDARD_TUNING); // a wrong name should fail before the work starts
   const { label, items, secret } = itemsFor(values);
-  const scores = [];
-  for (const item of items) {
-    const score = scoreNotes(item.ref, await system(item));
-    scores.push(score);
-    if (secret) continue; // per-take holdout scores would invite tuning on them
-    const d = describeScore(score);
+  const estimates = await runAll(name, items);
+  const scores = items.map((item, i) => scoreNotes(item.ref, estimates[i]!));
+  for (const [i, item] of items.entries()) {
+    if (secret) break; // per-take holdout scores would invite tuning on them
+    const d = describeScore(scores[i]!);
     console.log(`${item.id.padEnd(26)} ${String(d.notes).padStart(4)} notes   pitch ${d.pitch}   string+fret ${d.tab}`);
   }
   const score = total(scores);
@@ -132,6 +138,7 @@ async function main(): Promise<void> {
   if (!command) throw new Error(HELP);
   const { values } = parseArgs({ args: rest, options: OPTIONS });
   if (command === 'guitarset') return downloadGuitarSet('solo', console.log);
+  if (command === 'idmt') return downloadIdmt(console.log);
   if (command === 'eval') return evaluate(values);
   if (command === 'align') return align(values);
   if (command === 'accept-times') return acceptTimes(values);

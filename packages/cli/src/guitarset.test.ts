@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { STANDARD_TUNING } from '@tabmaker/core';
 import { describe, expect, test } from 'vitest';
-import { GUITARSET_DIR, loadGuitarSet, parseJams, UNUSABLE } from './guitarset.ts';
+import { GUITARSET_DIR, loadGuitarSet, loadSingleNoteSolos, parseJams, UNUSABLE } from './guitarset.ts';
 
 const string = (source: string, data: { time: number; value: number }[]) => ({
   namespace: 'note_midi', annotation_metadata: { data_source: source }, data: data.map(d => ({ ...d, duration: 0.1 })),
@@ -39,5 +39,11 @@ describe.skipIf(!existsSync(folder) || readdirSync(folder).length < 360)('real d
     expect(loadGuitarSet('solo')).toHaveLength(180);
     expect(loadGuitarSet('comp')).toHaveLength(178);
     expect(loadGuitarSet('solo').reduce((sum, item) => sum + item.ref.length, 0)).toBe(16861);
+  });
+  test('tuning and checking use different players and only (nearly) single-note solos', () => {
+    const [tune, check] = [loadSingleNoteSolos('tune'), loadSingleNoteSolos('check')];
+    expect([tune.length, check.length]).toEqual([42, 60]);
+    expect([tune, check].map(set => [...new Set(set.map(i => i.group))])).toEqual([['00', '01', '02'], ['03', '04', '05']]);
+    expect([tune, check].map(set => set.reduce((sum, i) => sum + i.ref.length, 0))).toEqual([4035, 4702]);
   });
 });

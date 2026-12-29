@@ -38,6 +38,25 @@ test('eval prints the scores and logs a row', () => {
   expect(readFileSync(results, 'utf8')).toMatch(/\| dev acoustic \| perfect \| 61 \| 1\.000 \/ 1\.000 \/ 1\.000 .*harness check \|/);
 });
 
+test('eval gives the same result however many takes it runs at once', () => {
+  for (let i = 5; i <= 9; i++) {
+    writeFileSync(join(dir, `acoustic-d0${i}.txt`), 'e|---------|\nB|------1--|\nG|---0-----|\nD|2--------|\nA|---------|\nE|---------|\n');
+    writeFileSync(join(dir, `acoustic-d0${i}.wav`), encodeWav(new Float32Array(100), 48000));
+    writeFileSync(join(dir, `acoustic-d0${i}.times.json`), JSON.stringify({ reviewed: true, onsets: [i, i + 1, i + 2] }));
+  }
+  const { stdout, stderr } = run('eval', '--set', 'dev', '--guitar', 'acoustic', '--system', 'lowest-fret', '--note', 'x');
+  expect(stderr).toBe('');
+  expect([...stdout.matchAll(/^(d0\d)/gm)].map(m => m[1])).toEqual(['d01', 'd05', 'd06', 'd07', 'd08', 'd09']);
+  expect(stdout).toMatch(/6 takes, 76 notes/);
+});
+
+test('a take that cannot be processed stops the run and is named', () => {
+  const { status, stderr } = run('eval', '--set', 'dev', '--guitar', 'acoustic', '--system', 'json:/nowhere', '--note', 'x');
+  expect(status).toBe(1);
+  expect(stderr).toMatch(/d01/);
+  expect(existsSync(results)).toBe(false);
+});
+
 test('eval needs a note saying what changed', () => {
   const { status, stderr } = run('eval', '--set', 'dev', '--guitar', 'acoustic', '--system', 'perfect');
   expect(status).toBe(1);
