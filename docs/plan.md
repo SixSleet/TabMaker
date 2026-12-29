@@ -1,6 +1,10 @@
 # TabMaker: milestone plan
 
-Status: **approved 2026-12-27.** See [design.md](design.md) for the reasoning. Current detail: [M0](plans/m0-harness.md).
+Status: **approved 2026-12-27, changed 2026-12-29 to need far fewer recordings.** See [design.md](design.md) for the reasoning.
+Detail: [M0](plans/m0-harness.md) (merged), [M1](plans/m1-single-notes.md) (current).
+
+**The change:** public recordings now replace yours for building and tuning. You record only `t00` before M3 and one or two short takes
+per guitar at the end. The 0.90 target still counts **only on your own playing**; a score on public data never stands in for it.
 
 Every milestone: own branch and PR, tests first, small commits. `RESULTS.md` gets a row after every change that can
 affect accuracy, including regressions. Each ends with scores and failure cases, then I stop for your review.
@@ -9,49 +13,46 @@ affect accuracy, including regressions. Each ends with scores and failure cases,
 
 | Build | Done when |
 |---|---|
-| Recorder page on GitHub Pages | Your iPhone test clips pass a check for clipping, filtering and auto-gain |
+| Recorder page on GitHub Pages | Online. The check of your iPhone test clips moved to M3 |
 | Metrics: onset, pitch, string+fret | Match `mir_eval` on fixed cases, including extra, missing and doubled notes |
 | ASCII TAB reader, tuning model | Reads all seven scripts in `recordings.md`; clear errors on bad input |
 | GuitarSet download and import | All 360 annotations load; known-bad ones flagged; audio git-ignored |
 | Time alignment for your recordings | Times reviewed per take; note-count mismatches reported, not guessed |
 | `eval` command and `RESULTS.md` writer | Perfect input scores 1.0; holdout refused without its flag |
 
-**From you:** make this repo public and turn Pages on (I can't do either from here), create the private recordings repo,
-the two test clips, then day 1 on the acoustic.
-
 ## M1: Single notes from WAV
 
 1. Stock basic-pitch through our wrapper: the baseline row.
 2. One measured change at a time: one-note-at-a-time decoding, tuning range limit, octave check, onset refinement,
-   repeated notes.
-3. **Early warning for M3:** measure how well your calibration notes separate by string. Report only, nothing built on it.
+   repeated notes. Tuned on GuitarSet players 00-02 only.
+3. **Early warning for M3:** on three public electric guitars, does calibrating on open strings alone tell strings apart?
+   Report only, nothing built on it.
 
-**Done when:** pitch F1 ≥ 0.95 on `dev`, or evidence of what blocks it. String+fret is reported with the lowest-fret
-rule as a floor.
+**Done when:** pitch F1 ≥ 0.95 on GuitarSet players 03-05 and on the IDMT electric licks, or evidence of what blocks it. String+fret is
+reported with the lowest-fret rule as a floor.
 
 ## M2: String and fret from playability
 
 1. Path search with hand position, stretch and string-skip costs.
-2. Fit the weights on GuitarSet players; test on players left out. Then check on `dev`.
+2. Fit the weights on GuitarSet players; test on players left out. Then check on the IDMT licks.
 3. Report string accuracy with perfect pitch supplied, to isolate this stage.
 
-**Done when:** it clearly beats the lowest-fret rule on left-out players and on `dev`. I expect it to stay **below 0.90**.
+**Done when:** it clearly beats the lowest-fret rule on left-out players and on the IDMT licks. I expect it to stay **below 0.90**.
 
 ## M3: Calibration
 
 1. Measure inharmonicity and tone per note; test the maths on synthetic strings, labelled as synthetic.
-2. Fit on calibration session A, check on session B.
-3. Join with the path search; fit the balance on `dev`.
+2. On the three IDMT guitars: score against the amount of calibration, from six open strings up to every fret. This decides how
+   little you have to record.
+3. Join with the path search.
 4. Only if it plateaus: a small network pre-trained on GuitarSet.
 
-**Done when:** string+fret F1 ≥ 0.90 on `holdout` using calibration A only, or the evidence pack from design section 6.
+**From you:** `t00` on each guitar (six open strings, about 20 seconds). If step 2 shows that isn't enough, I show you the numbers and
+ask for the smallest calibration that is.
 
-**From you:** day 2 on the acoustic.
-
-### Then the Sire X6
-
-Same recordings, same steps, its own calibration and scores. Its holdout is also used once. **Done when:** ≥ 0.90 on its own
-`holdout`, or its own evidence pack. Record it only after the acoustic results are in, in case they change what I ask for.
+**Done when:** string+fret F1 ≥ 0.90 on **your** held-out takes, separately for the acoustic and the X6, or the evidence pack from design
+section 6. One take of about 60 notes puts ±8 points around a score of 0.90; two put ±5. The report says so, and you decide
+whether to record more.
 
 ## M4: PWA
 
