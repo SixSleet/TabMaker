@@ -1,7 +1,7 @@
 # TabMaker: milestone plan
 
 Status: **approved 2026-12-27, changed 2026-12-29 to need far fewer recordings.** See [design.md](design.md) for the reasoning.
-Detail: [M0](plans/m0-harness.md) (merged), [M1](plans/m1-single-notes.md) (current).
+Detail: [M0](plans/m0-harness.md) (merged), [M1](plans/m1-single-notes.md) (in review).
 
 **The change:** public recordings now replace yours for building and tuning. You record only `t00` before M3 and one or two short takes
 per guitar at the end. The 0.90 target still counts **only on your own playing**; a score on public data never stands in for it.
@@ -27,6 +27,9 @@ affect accuracy, including regressions. Each ends with scores and failure cases,
    repeated notes. Tuned on GuitarSet players 00-02 only.
 3. **Early warning for M3:** on three public electric guitars, does calibrating on open strings alone tell strings apart?
    Report only, nothing built on it.
+
+**Result:** 0.969 on the electric licks, 0.932 on GuitarSet's check players. Bends and slides block the second. Open strings alone
+pick the right string for 97% of the notes in the licks. [Details](plans/m1-single-notes.md#results)
 
 **Done when:** pitch F1 ≥ 0.95 on GuitarSet players 03-05 and on the IDMT electric licks, or evidence of what blocks it. String+fret is
 reported with the lowest-fret rule as a floor.

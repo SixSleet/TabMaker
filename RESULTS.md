@@ -20,3 +20,6 @@ Written by `npm run tab -- eval`. Rows are only ever added, regressions included
 | 2026-12-29 | 225bea4 | GuitarSet check | stock | 4702 | 0.853 / 0.895 / 0.873 | 0.844 / 0.886 / 0.864 | 0.242 / 0.254 / 0.248 | 0.222–0.273 | 0.287 | Baseline: basic-pitch, unmodified decoder |
 | 2026-12-29 | 225bea4 | IDMT licks | stock | 642 | 0.626 / 0.992 / 0.768 | 0.626 / 0.992 / 0.768 | 0.204 / 0.322 / 0.250 | 0.185–0.314 | 0.325 | Baseline: basic-pitch, unmodified decoder |
 | 2026-12-29 | 74d8edd | GuitarSet tune | single | 4035 | 0.941 / 0.937 / 0.939 | 0.925 / 0.921 / 0.923 | 0.146 / 0.146 / 0.146 | 0.122–0.172 | 0.158 | One note at a time: best path instead of thresholds; range limited to the tuning |
+| 2026-12-29 | 28f3bf4 | GuitarSet tune | single | 4035 | 0.948 / 0.932 / 0.940 | 0.934 / 0.918 / 0.926 | 0.148 / 0.146 / 0.147 | 0.123–0.173 | 0.159 | Stricter sounding level |
+| 2026-12-29 | 28f3bf4 | GuitarSet check | single | 4702 | 0.941 / 0.944 / 0.943 | 0.931 / 0.934 / 0.932 | 0.267 / 0.268 / 0.267 | 0.241–0.296 | 0.286 | End of M1: one note at a time, stricter sounding level |
+| 2026-12-29 | 28f3bf4 | IDMT licks | single | 642 | 0.943 / 0.997 / 0.969 | 0.943 / 0.997 / 0.969 | 0.308 / 0.326 / 0.316 | 0.237–0.403 | 0.327 | End of M1: one note at a time, stricter sounding level |
