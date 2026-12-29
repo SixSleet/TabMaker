@@ -10,7 +10,7 @@ export interface PlayedNote {
 /** Chosen on GuitarSet players 00-02; the score changes by less than 0.005 for nearby values. */
 const SETTINGS = {
   /** A pitch counts as sounding above this. */
-  sounding: 0.4,
+  sounding: 0.5,
   /** A start signal weaker than this costs, a stronger one earns. */
   attack: 0.7,
   attackWeight: 4,

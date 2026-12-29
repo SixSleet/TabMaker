@@ -19,3 +19,4 @@ Written by `npm run tab -- eval`. Rows are only ever added, regressions included
 | 2026-12-29 | 225bea4 | GuitarSet tune | stock | 4035 | 0.813 / 0.902 / 0.855 | 0.805 / 0.893 / 0.847 | 0.133 / 0.148 / 0.140 | 0.117–0.165 | 0.165 | Baseline: basic-pitch, unmodified decoder |
 | 2026-12-29 | 225bea4 | GuitarSet check | stock | 4702 | 0.853 / 0.895 / 0.873 | 0.844 / 0.886 / 0.864 | 0.242 / 0.254 / 0.248 | 0.222–0.273 | 0.287 | Baseline: basic-pitch, unmodified decoder |
 | 2026-12-29 | 225bea4 | IDMT licks | stock | 642 | 0.626 / 0.992 / 0.768 | 0.626 / 0.992 / 0.768 | 0.204 / 0.322 / 0.250 | 0.185–0.314 | 0.325 | Baseline: basic-pitch, unmodified decoder |
+| 2026-12-29 | 74d8edd | GuitarSet tune | single | 4035 | 0.941 / 0.937 / 0.939 | 0.925 / 0.921 / 0.923 | 0.146 / 0.146 / 0.146 | 0.122–0.172 | 0.158 | One note at a time: best path instead of thresholds; range limited to the tuning |

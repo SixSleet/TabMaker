@@ -43,6 +43,10 @@ test('a hammer-on is found although its attack is faint', () => {
   expect(found(200, { pitch: 52, from: 20, to: 80 }, { pitch: 54, from: 80, to: 160, attack: 0.15 })).toEqual([[0.2, 52], [0.8, 54]]);
 });
 
+test('a hammer-on by one fret is still a new note', () => {
+  expect(found(200, { pitch: 52, from: 20, to: 80 }, { pitch: 53, from: 80, to: 160, attack: 0.5 })).toEqual([[0.2, 52], [0.8, 53]]);
+});
+
 test('sounds the guitar cannot make are ignored', () => {
   expect(found(200, { pitch: 30, from: 20, to: 90 }, { pitch: 95, from: 100, to: 180 })).toEqual([]);
   const lowered = { ...STANDARD_TUNING, openMidi: [28, 45, 50, 55, 59, 64] };
